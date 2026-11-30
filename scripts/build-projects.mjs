@@ -102,9 +102,9 @@ function detailPage(p) {
   const src = read('work.html');
   let head = src.slice(0, src.indexOf('<main id="main">'));
   const tail = src.slice(src.indexOf('</main>'));
-  head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)} | Han Global</title>`);
+  head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.pageTitle || (p.title + ' | Han Global'))}</title>`);
   head = head.replace(/<meta name="description"[^>]*>\n?/g, "");
-  head = head.replace(/(<meta name="robots"[^>]*>)/, `$1\n<meta name="description" content="${esc(p.description)}">`);
+  head = head.replace(/(<meta name="robots"[^>]*>)/, `$1\n<meta name="description" content="${esc(p.metaDescription || p.description)}">`);
   const headline = p.headline || p.title;
   const resultBand = p.kind === 'internal' ? '' :
     `<section class="sec mint" aria-label="Illustrative result"><div class="wrap"><p class="kicker rv" role="heading" aria-level="2">Illustrative Result</p><p class="lead-p rv">${esc(p.result)}</p></div></section>`;
