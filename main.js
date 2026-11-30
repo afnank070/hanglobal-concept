@@ -78,7 +78,7 @@
   (function contactForm() {
     var f = $('#cform'), note = $('#cf-note');
     if (!f) return;
-    var trap = $('input[name="website"]', f);
+    var trap = $('input[name="ref_code_x7"]', f);
 
     // Success state. It is shown only after a real send succeeds. The form does not
     // send anything yet, so nothing calls this and the panel stays hidden.
