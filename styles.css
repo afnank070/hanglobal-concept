@@ -618,3 +618,8 @@ a.more:hover{gap:14px;border-color:currentColor}
 .pcard>.ico svg{width:26px;height:26px}
 .work-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.work-grid.two{grid-template-columns:minmax(0,1fr)}}
+/* ---------- Work page and project detail pages (round 3) ---------- */
+.work-top{flex-wrap:wrap;align-content:flex-end}
+.proj-visual{position:relative;height:280px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#14775A,#0F3F3F 60%,#151a19)}
+.proj-art{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:600px){.proj-visual{height:220px}}
