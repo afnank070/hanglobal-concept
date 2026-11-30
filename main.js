@@ -294,9 +294,12 @@
     }
 
     // While the strip is open, add page padding equal to its height so the end of the page can scroll above it.
+    // Also sets scroll-padding so focused fields and links are scrolled above the strip, not under it.
     function fitPage() {
       if (!banner) return;
-      document.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px';
+      var h = banner.hidden ? '' : banner.offsetHeight + 'px';
+      document.body.style.paddingBottom = h;
+      document.documentElement.style.scrollPaddingBottom = h;
     }
 
     function setChoice(value) {
@@ -339,8 +342,8 @@
         '<p>We would like to use analytics cookies to understand how this site is used. ' +
         'Choose Accept or Decline. Your choice is stored in this browser.</p>' +
         '<div class="consent-btns">' +
-        '<button type="button" data-consent="accepted">Accept</button>' +
-        '<button type="button" data-consent="declined">Decline</button>' +
+        '<button type="button" class="btn btn-neon btn-sm" data-consent="accepted">Accept</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-consent="declined">Decline</button>' +
         '</div>';
       banner.addEventListener('click', function (e) {
         var b = e.target.closest ? e.target.closest('[data-consent]') : null;
@@ -375,6 +378,13 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
     }
+
+    // Keyboard focus on a field or link partly under the open strip: scroll it to the middle of the page.
+    document.addEventListener('focusin', function (e) {
+      if (!banner || banner.hidden || banner.contains(e.target) || !e.target.getBoundingClientRect) return;
+      var r = e.target.getBoundingClientRect(), s = banner.getBoundingClientRect();
+      if (r.bottom > s.top && r.top < s.bottom) e.target.scrollIntoView({ block: 'center' });
+    });
 
     // Clicks: any element with data-track="event_name" and optional data-* values
     document.addEventListener('click', function (e) {
