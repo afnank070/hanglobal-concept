@@ -623,3 +623,7 @@ a.more:hover{gap:14px;border-color:currentColor}
 .proj-visual{position:relative;height:280px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#14775A,#0F3F3F 60%,#151a19)}
 .proj-art{position:absolute;inset:0;width:100%;height:100%}
 @media (max-width:600px){.proj-visual{height:220px}}
+/* ---------- Contact page entry options (round 3) ---------- */
+.opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.opt-grid .ind-card .more{margin-top:18px}
+@media (max-width:700px){.opt-grid{grid-template-columns:minmax(0,1fr)}}
