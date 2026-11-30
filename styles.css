@@ -649,3 +649,6 @@ a.more:hover{gap:14px;border-color:currentColor}
 .legal-body h2{font-size:24px;font-weight:700;color:var(--teal);margin:40px 0 12px}
 .legal-body ul{margin:12px 0 0 20px;list-style:disc;color:var(--muted);font-size:17px;line-height:1.6}
 .legal-body li{margin:6px 0}
+
+/* ---------- Legal pages: keep the draft banner clear of the fixed header (round 3 remaining) ---------- */
+.legal-top{padding-top:120px}
