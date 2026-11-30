@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hanglobal-concept.onrender.com/sitemap.xml
