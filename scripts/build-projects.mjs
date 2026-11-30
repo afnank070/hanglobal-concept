@@ -42,10 +42,10 @@ function workCard(p, i) {
         <div class="work-top ${TONES[i % 3]}">${svgFor(p.visual, 'work-art')}${tags}</div>
         <div class="work-body">
           <p class="illus-tag">${labelFor(p)}</p>
-          <h3><a href="projects/${p.id}.html">${esc(p.title)}</a></h3>
+          <h3><a href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">${esc(p.title)}</a></h3>
           <p>${esc(p.description)}</p>
           ${res}
-          <a class="more" href="projects/${p.id}.html">View Project ${ARROW}</a>
+          <a class="more" href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">View Project ${ARROW}</a>
         </div>
       </article>`;
 }
@@ -61,7 +61,7 @@ function workMain() {
       <p class="eyebrow in" style="--d:.05s"><span class="dot"></span>Our work</p>
       <h1 class="h1 in" style="--d:.2s">Real business challenges. Practical technology solutions.</h1>
       <p class="hero-sub in" style="--d:.7s">Explore how AI, CRM and digital solutions can address business challenges, alongside innovations we are developing at Han Global.</p>
-      <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="services.html">Our Services</a></div>
+      <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="services.html">Our Services</a></div>
     </div>
   </div>
 </section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Real business challenges. Practical technology solutions.</h2><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
@@ -71,7 +71,7 @@ ${P.map(workCard).join('\n')}
   <div class="wrap">
     <h2 class="cta-h rv">Have a project<br><span>in mind?</span></h2>
     <p class="rv">Tell us what you are trying to solve.</p>
-    <div class="mt rv"><a class="btn btn-neon btn-lg mag" href="contact.html">Book a Discovery Call ${ARROW}</a></div>
+    <div class="mt rv"><a class="btn btn-neon btn-lg mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a></div>
   </div>
 </section>
 `;
@@ -100,8 +100,9 @@ function sectionHTML(sec, i) {
 }
 function detailPage(p) {
   const src = read('work.html');
-  let head = src.slice(0, src.indexOf('<main id="main">'));
-  const tail = src.slice(src.indexOf('</main>'));
+  // Project pages are not Work pages: keep the body plain and the footer as before, so visits are not counted as Work visits.
+  let head = src.slice(0, src.indexOf('<main id="main">')).replace('<body data-view="work">', '<body>');
+  const tail = src.slice(src.indexOf('</main>')).replace(/ data-track="service_select" data-service="[^"]*"/g, '');
   head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.pageTitle || (p.title + ' | Han Global'))}</title>`);
   head = head.replace(/<meta name="description"[^>]*>\n?/g, "");
   head = head.replace(/(<meta name="robots"[^>]*>)/, `$1\n<meta name="description" content="${esc(p.metaDescription || p.description)}">`);
@@ -118,7 +119,7 @@ function detailPage(p) {
       <p class="eyebrow in" style="--d:.05s"><span class="dot"></span>${labelFor(p)}</p>
       <h1 class="h1 in" style="--d:.2s">${esc(headline)}</h1>
       <p class="hero-sub in" style="--d:.7s">${esc(p.description)}</p>
-      <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="work.html">Back to Work</a></div>
+      <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="work.html">Back to Work</a></div>
     </div>
   </div>
 </section>
@@ -130,7 +131,7 @@ ${p.sections.map(sectionHTML).join('\n')}
   <div class="wrap">
     <h2 class="cta-h rv">Have a business challenge<br><span>worth solving?</span></h2>
     <p class="rv">Tell us what you are trying to solve.</p>
-    <div class="mt rv"><a class="btn btn-neon btn-lg mag" href="contact.html">Book a Discovery Call ${ARROW}</a></div>
+    <div class="mt rv"><a class="btn btn-neon btn-lg mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a></div>
   </div>
 </section>
 `;
@@ -148,7 +149,7 @@ function syncPage(file) {
     const p = byId[m[1]];
     count++;
     let b = block.replace(/<svg class="work-art"[\s\S]*?<\/svg>/, () => svgFor(p.visual, 'work-art'));
-    b = b.replace(/<h3><a href="[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html">${esc(p.title)}</a></h3>`);
+    b = b.replace(/<h3><a href="[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">${esc(p.title)}</a></h3>`);
     b = b.replace(/(<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.description) + c);
     if (p.result && b.includes('res-k')) b = b.replace(/(<span class="res-k">[^<]*<\/span>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.result) + c);
     return b;
