@@ -609,3 +609,12 @@ a.more:hover{gap:14px;border-color:currentColor}
 .person-photo{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#E9F2EE,#D3E4DD);display:flex;align-items:center;justify-content:center;color:rgba(15,63,63,.45)}
 .person-photo img{width:100%;height:100%;object-fit:cover;display:block}
 #clients[hidden]{display:none}
+/* ---------- Service pages: icon lists, pillar icons, two-card grid (round 3) ---------- */
+.caps-i li::before{display:none}
+.caps-i li{align-items:center}
+.caps-i .ico{width:38px;height:38px;border-radius:12px;flex:none}
+.caps-i .ico svg{width:20px;height:20px}
+.pcard>.ico{width:54px;height:54px;border-radius:16px}
+.pcard>.ico svg{width:26px;height:26px}
+.work-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.work-grid.two{grid-template-columns:minmax(0,1fr)}}
