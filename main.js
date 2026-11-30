@@ -59,6 +59,7 @@
   (function filter() {
     var btns = $$('.fbtn');
     var cards = $$('#wgrid .work');
+    var groups = $$('#wgrid .wgroup');
     if (!btns.length) return;
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -69,6 +70,7 @@
           c.hidden = !show;
           if (show) { c.style.opacity = 1; c.style.transform = ''; }
         });
+        groups.forEach(function (g) { g.hidden = f !== 'all'; });
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });

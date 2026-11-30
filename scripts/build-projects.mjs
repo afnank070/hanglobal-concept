@@ -50,6 +50,15 @@ function workCard(p, i) {
       </article>`;
 }
 const FILTERS = [['all', 'All'], ['ai', 'AI &amp; Automation'], ['crm', 'CRM &amp; Systems'], ['digital', 'Digital Solutions'], ['internal', 'Internal Innovation']];
+const groupHead = (label, key) => `<p class="kicker wgroup" role="heading" aria-level="3" data-group="${key}">${label}</p>
+`;
+// Group headings: illustrative projects first, then the internal product. The filter hides them unless All is selected.
+const workCards = () => P.map((p, i) => {
+  let pre = '';
+  if (i === 0 && p.kind !== 'internal') pre += groupHead('Illustrative Scenarios', 'illustrative');
+  if (p.kind === 'internal' && (i === 0 || P[i - 1].kind !== 'internal')) pre += groupHead('Internal Innovation', 'internal');
+  return pre + workCard(p, i);
+}).join('\n');
 function workMain() {
   const btns = FILTERS.map(([k, l], i) => `<button class="fbtn${i === 0 ? ' on' : ''}" data-filter="${k}" type="button">${l}</button>`).join('');
   return `<section class="hero phero single" id="top">
@@ -65,7 +74,7 @@ function workMain() {
     </div>
   </div>
 </section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Real business challenges. Practical technology solutions.</h2><p class="fine-d">All projects are illustrative scenarios, except HAN Insight, which is an internal Han Global product in development.</p><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
-${P.map(workCard).join('\n')}
+${workCards()}
 </div></div></section><section class="cta" id="contact-cta">
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">

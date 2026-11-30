@@ -678,3 +678,8 @@ a.more:hover{gap:14px;border-color:currentColor}
 /* ---------- Footer link to reopen the cookie choice (round 3 part 3) ---------- */
 .foot .cookie-settings{display:inline-block;padding:0;font:inherit;font-size:14px;color:rgba(255,255,255,.7);background:none;border:0;cursor:pointer;text-align:left;text-decoration:underline}
 .foot .cookie-settings:hover{color:var(--neon)}
+
+/* ---------- Work page group headings ---------- */
+.work-grid .wgroup{grid-column:1/-1;margin:0}
+.work-grid .wgroup[data-group="internal"]{margin-top:48px}
+.work-grid .wgroup[hidden]{display:none}
