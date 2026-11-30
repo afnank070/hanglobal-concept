@@ -37,7 +37,7 @@ function workCard(p, i) {
   const tags = p.tags.map((t) => `<span>${esc(t)}</span>`).join('');
   const res = p.kind === 'internal'
     ? `<p class="result"><span class="res-k">Status</span>${esc(p.status)}</p>`
-    : `<p class="result"><span class="res-k">Illustrative result:</span>${esc(p.result)}</p>`;
+    : `<p class="result"><span class="res-k">Illustrative Result:</span>${esc(p.result)}</p>`;
   return `      <article id="${p.id}" class="work rv" data-cat="${p.filter}">
         <div class="work-top ${TONES[i % 3]}">${svgFor(p.visual, 'work-art')}${tags}</div>
         <div class="work-body">
@@ -58,7 +58,7 @@ function workMain() {
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="crumbs in" style="--d:0s">Work</p>
-      <p class="eyebrow in" style="--d:.05s"><span class="dot"></span>Our work</p>
+      <p class="eyebrow in" style="--d:.05s"><span class="dot"></span>Our Work</p>
       <h1 class="h1 in" style="--d:.2s">Real business challenges. Practical technology solutions.</h1>
       <p class="hero-sub in" style="--d:.7s">Explore how AI, CRM and digital solutions can address business challenges, alongside innovations we are developing at Han Global.</p>
       <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="services.html">Our Services</a></div>
@@ -151,7 +151,7 @@ function syncPage(file) {
     let b = block.replace(/<svg class="work-art"[\s\S]*?<\/svg>/, () => svgFor(p.visual, 'work-art'));
     b = b.replace(/<h3><a href="[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">${esc(p.title)}</a></h3>`);
     b = b.replace(/(<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.description) + c);
-    if (p.result && b.includes('res-k')) b = b.replace(/(<span class="res-k">[^<]*<\/span>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.result) + c);
+    if (p.result && b.includes('res-k')) b = b.replace(/<span class="res-k">[^<]*<\/span>[\s\S]*?(<\/p>)/, (x, c) => '<span class="res-k">Illustrative Result:</span>' + esc(p.result) + c);
     return b;
   });
   write(file, out);
