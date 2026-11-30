@@ -64,7 +64,7 @@ function workMain() {
       <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html" data-track="discovery_call_click">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="services.html">Our Services</a></div>
     </div>
   </div>
-</section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Real business challenges. Practical technology solutions.</h2><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
+</section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Real business challenges. Practical technology solutions.</h2><p class="fine-d">All projects are illustrative scenarios, except HAN Insight, which is an internal Han Global product in development.</p><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
 ${P.map(workCard).join('\n')}
 </div></div></section><section class="cta" id="contact-cta">
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
