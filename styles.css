@@ -671,3 +671,8 @@ a.more:hover{gap:14px;border-color:currentColor}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .cf-success{padding:24px;border-radius:14px;background:#FFFFFF;border:1px solid rgba(20,119,90,.35)}
 .cf-success:focus{outline:3px solid var(--forest);outline-offset:3px}
+
+/* ---------- Footer link to reopen the cookie choice (round 3 part 3) ---------- */
+.foot .cookie-settings{display:inline-block;padding:0;font:inherit;font-size:14px;color:rgba(255,255,255,.7);background:none;border:0;cursor:pointer;text-align:left;text-decoration:underline}
+.foot .cookie-settings:hover{color:var(--neon)}
+.foot .cookie-settings:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}

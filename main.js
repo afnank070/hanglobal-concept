@@ -298,7 +298,29 @@
       try { window.localStorage.setItem(KEY, value); } catch (err) { /* storage blocked: choice applies to this page only */ }
       if (banner) banner.hidden = true;
       if (value === 'accepted') loadAnalytics();
-      if (value === 'declined') clearAnalyticsCookies();
+      if (value === 'declined') {
+        clearAnalyticsCookies();
+        // Analytics already loaded on this page: reload so it is removed completely.
+        if (window.gtag) { window.location.reload(); return; }
+      }
+    }
+
+    // Reopens the banner so the visitor can change the choice.
+    function openBanner() {
+      if (!banner) buildBanner();
+      banner.hidden = false;
+    }
+
+    // Footer link, added only when an analytics ID is set.
+    function addSettingsLink() {
+      var host = document.querySelector('footer.foot .legal') || document.querySelector('footer.foot');
+      if (!host) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cookie-settings';
+      b.textContent = 'Cookie settings';
+      b.addEventListener('click', openBanner);
+      host.appendChild(b);
     }
 
     function buildBanner() {
@@ -323,6 +345,7 @@
     if (choice === 'declined') clearAnalyticsCookies();
     // No banner until an analytics ID is set: with an empty ID there is nothing to consent to.
     if (ANALYTICS_ID && choice !== 'accepted' && choice !== 'declined') buildBanner();
+    if (ANALYTICS_ID) addSettingsLink();
 
     // Page visits: <body data-view="services"> or <body data-view="work">
     var view = document.body && document.body.getAttribute('data-view');
