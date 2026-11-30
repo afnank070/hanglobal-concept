@@ -629,3 +629,6 @@ a.more:hover{gap:14px;border-color:currentColor}
 @media (max-width:700px){.opt-grid{grid-template-columns:minmax(0,1fr)}}
 /* ---------- Footer legal links hidden until draft pages exist (round 3 fixes) ---------- */
 .foot .legal-links a[hidden]{display:none}
+
+/* ---------- About image slots held until photos arrive (round 3 fixes) ---------- */
+.ph.hold{visibility:hidden}
