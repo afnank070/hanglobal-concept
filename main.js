@@ -74,7 +74,7 @@
     });
   })();
 
-  /* ---------- Contact form (concept: nothing is sent) ---------- */
+  /* ---------- Contact form validation ---------- */
   (function contactForm() {
     var f = $('#cform'), note = $('#cf-note');
     if (!f) return;
@@ -86,7 +86,7 @@
         i.setAttribute('aria-invalid', ok ? 'false' : 'true');
         if (!ok) bad++;
       });
-      note.textContent = bad ? 'Please fill in your name and a valid work email.' : 'Concept preview: on the live site this message would be sent to the Han Global team.';
+      note.textContent = bad ? 'Please fill in your name and a valid work email.' : '';
     });
   })();
 
