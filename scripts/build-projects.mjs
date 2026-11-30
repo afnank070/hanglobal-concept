@@ -103,6 +103,7 @@ function detailPage(p) {
   let head = src.slice(0, src.indexOf('<main id="main">'));
   const tail = src.slice(src.indexOf('</main>'));
   head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.title)} | Han Global</title>`);
+  head = head.replace(/<meta name="description"[^>]*>\n?/g, "");
   head = head.replace(/(<meta name="robots"[^>]*>)/, `$1\n<meta name="description" content="${esc(p.description)}">`);
   const headline = p.headline || p.title;
   const resultBand = p.kind === 'internal' ? '' :
