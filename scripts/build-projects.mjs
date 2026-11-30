@@ -10,6 +10,13 @@ const P = data.projects;
 const byId = Object.fromEntries(P.map((p) => [p.id, p]));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
+// Replace with a pattern; throw if the pattern matches nothing, so a stale pattern can never pass silently.
+const mustReplace = (src, re, repl, what, file) => {
+  let hits = 0;
+  const out = src.replace(re, (...args) => { hits++; return typeof repl === 'function' ? repl(...args) : repl; });
+  if (hits === 0) throw new Error(`build-projects: no match in ${file} for ${what} (pattern ${re})`);
+  return out;
+};
 const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true }); fs.writeFileSync(path.join(root, f), s.replace(/\n/g, '\r\n'), 'utf8'); };
 
 const LINE = 'fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
@@ -110,11 +117,11 @@ function sectionHTML(sec, i) {
 function detailPage(p) {
   const src = read('work.html');
   // Project pages are not Work pages: keep the body plain and the footer as before, so visits are not counted as Work visits.
-  let head = src.slice(0, src.indexOf('<main id="main">')).replace('<body data-view="work">', '<body>');
+  let head = mustReplace(src.slice(0, src.indexOf('<main id="main">')), /<body data-view="work">/, '<body>', 'body data-view marker', 'work.html template');
   const tail = src.slice(src.indexOf('</main>')).replace(/ data-track="service_select" data-service="[^"]*"/g, '');
-  head = head.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(p.pageTitle || (p.title + ' | Han Global'))}</title>`);
+  head = mustReplace(head, /<title>[\s\S]*?<\/title>/, `<title>${esc(p.pageTitle || (p.title + ' | Han Global'))}</title>`, 'page title', 'work.html template');
   head = head.replace(/<meta name="description"[^>]*>\n?/g, "");
-  head = head.replace(/(<meta name="robots"[^>]*>)/, `$1\n<meta name="description" content="${esc(p.metaDescription || p.description)}">`);
+  head = mustReplace(head, /(<meta name="robots"[^>]*>)/, (m) => `${m}\n<meta name="description" content="${esc(p.metaDescription || p.description)}">`, 'robots meta', 'work.html template');
   const headline = p.headline || p.title;
   const resultBand = p.kind === 'internal' ? '' :
     `<section class="sec mint" aria-label="Illustrative result"><div class="wrap"><p class="kicker rv" role="heading" aria-level="2">Illustrative Result</p><p class="lead-p rv">${esc(p.result)}</p></div></section>`;
@@ -157,12 +164,15 @@ function syncPage(file) {
     if (!m || !byId[m[1]]) return block;
     const p = byId[m[1]];
     count++;
-    let b = block.replace(/<svg class="work-art"[\s\S]*?<\/svg>/, () => svgFor(p.visual, 'work-art'));
-    b = b.replace(/<h3><a href="[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">${esc(p.title)}</a></h3>`);
-    b = b.replace(/(<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.description) + c);
-    if (p.result && b.includes('res-k')) b = b.replace(/<span class="res-k">[^<]*<\/span>[\s\S]*?(<\/p>)/, (x, c) => '<span class="res-k">Illustrative Result:</span>' + esc(p.result) + c);
+    let b = mustReplace(block, /<svg class="work-art"[\s\S]*?<\/svg>/, () => svgFor(p.visual, 'work-art'), 'work-art svg', file);
+    // Title anchor: match any attributes on the anchor (data-track, data-project, etc.)
+    b = mustReplace(b, /<h3><a href="[^"]*"[^>]*>[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html" data-track="project_click" data-project="${p.id}">${esc(p.title)}</a></h3>`, 'card title anchor', file);
+    b = mustReplace(b, /(<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.description) + c, 'card description', file);
+    // Some cards have no result line on a given page (by design); only a card that has one must match.
+    if (p.result && b.includes('res-k')) b = mustReplace(b, /<span class="res-k">[^<]*<\/span>[\s\S]*?(<\/p>)/, (x, c) => '<span class="res-k">Illustrative Result:</span>' + esc(p.result) + c, 'result label', file);
     return b;
   });
+  if (count === 0) throw new Error(`build-projects: no work cards found in ${file}`);
   write(file, out);
   return count;
 }
