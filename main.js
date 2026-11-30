@@ -293,10 +293,17 @@
       });
     }
 
+    // While the strip is open, add page padding equal to its height so the end of the page can scroll above it.
+    function fitPage() {
+      if (!banner) return;
+      document.body.style.paddingBottom = banner.hidden ? '' : banner.offsetHeight + 'px';
+    }
+
     function setChoice(value) {
       choice = value;
       try { window.localStorage.setItem(KEY, value); } catch (err) { /* storage blocked: choice applies to this page only */ }
       if (banner) banner.hidden = true;
+      fitPage();
       if (value === 'accepted') loadAnalytics();
       if (value === 'declined') {
         clearAnalyticsCookies();
@@ -309,6 +316,7 @@
     function openBanner() {
       if (!banner) buildBanner();
       banner.hidden = false;
+      fitPage();
     }
 
     // Footer link, added only when an analytics ID is set.
@@ -339,6 +347,8 @@
         if (b) setChoice(b.getAttribute('data-consent'));
       });
       document.body.appendChild(banner);
+      fitPage();
+      window.addEventListener('resize', fitPage);
     }
 
     if (choice === 'accepted') loadAnalytics();
