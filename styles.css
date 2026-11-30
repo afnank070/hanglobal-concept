@@ -590,3 +590,12 @@ a.more:hover{gap:14px;border-color:currentColor}
 
 /* Breadcrumb links: not distinguishable by colour alone */
 .crumbs a{text-decoration:underline;text-underline-offset:3px}
+/* ---------- Shared icons and industries block (round 3) ---------- */
+.ico{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:rgba(13,229,158,.16);color:var(--forest);flex:none}
+.ico svg{width:24px;height:24px;display:block}
+.ind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.ind-card{background:#fff;border-radius:20px;padding:28px;border:1px solid rgba(15,63,63,.08)}
+.ind-card h3{font-size:20px;font-weight:700;color:var(--teal);margin-top:18px}
+.ind-card p{margin-top:8px;font-size:16px;line-height:1.55;color:var(--muted)}
+@media (max-width:900px){.ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ind-grid{grid-template-columns:minmax(0,1fr)}}
