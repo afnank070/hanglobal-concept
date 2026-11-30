@@ -78,8 +78,22 @@
   (function contactForm() {
     var f = $('#cform'), note = $('#cf-note');
     if (!f) return;
+    var trap = $('input[name="website"]', f);
+
+    // Success state. It is shown only after a real send succeeds. The form does not
+    // send anything yet, so nothing calls this and the panel stays hidden.
+    function showSuccess() {
+      var ok = $('#cf-success');
+      if (!ok) return;
+      f.hidden = true;
+      ok.hidden = false;
+      ok.focus();
+    }
+
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      // Spam trap: if the hidden field is filled in, do nothing and show nothing.
+      if (trap && trap.value) return;
       if (window.hgTrack) window.hgTrack('form_submit_attempt', { form: 'inquiry' });
       var bad = 0;
       $$('[required]', f).forEach(function (i) {
