@@ -321,7 +321,8 @@
 
     if (choice === 'accepted') loadAnalytics();
     if (choice === 'declined') clearAnalyticsCookies();
-    if (choice !== 'accepted' && choice !== 'declined') buildBanner();
+    // No banner until an analytics ID is set: with an empty ID there is nothing to consent to.
+    if (ANALYTICS_ID && choice !== 'accepted' && choice !== 'declined') buildBanner();
 
     // Page visits: <body data-view="services"> or <body data-view="work">
     var view = document.body && document.body.getAttribute('data-view');
