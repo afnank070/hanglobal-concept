@@ -1,0 +1,125 @@
+{
+  "projects": [
+    {
+      "id": "northbridge-realty",
+      "kind": "illustrative",
+      "filter": "ai",
+      "title": "Northbridge Realty: answering every lead in under a minute",
+      "tags": ["Real Estate", "AI Agent", "CRM"],
+      "description": "An AI agent responds to inquiries, qualifies prospects and books viewings across the website, Instagram and email, with conversations recorded in HubSpot.",
+      "result": "Under 1 minute first response · 35% more qualified inquiries",
+      "visual": "inbox-agent",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["A growing real estate business receives inquiries across its website, social media and email. Manual responses and inconsistent follow up result in missed opportunities."]},
+        {"label": "Assessment and Approach", "paragraphs": ["The main opportunities identified are inquiry management, lead qualification, response times and CRM visibility."]},
+        {"label": "Solution", "paragraphs": ["An intelligent agent connects incoming communication channels, responds to prospects, qualifies inquiries, schedules property viewings and records interactions in the CRM."]},
+        {"label": "Illustrative Business Value", "bullets": ["First response time under one minute.", "35% increase in qualified inquiries.", "Centralized visibility of prospect conversations."]},
+        {"label": "Technologies", "chips": ["HubSpot", "AI agents", "n8n", "API integrations"]}
+      ]
+    },
+    {
+      "id": "answering-customer-messages",
+      "kind": "illustrative",
+      "filter": "ai",
+      "title": "Answering customer messages around the clock",
+      "tags": ["AI Agent", "n8n"],
+      "description": "An intelligent workflow responds to customer inquiries, answers common questions and routes complex requests to the appropriate team.",
+      "result": "72% of routine inquiries automated · 10 hours saved weekly",
+      "visual": "loop",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["A professional services organization spends significant time responding to repetitive customer inquiries across multiple communication channels."]},
+        {"label": "Assessment and Approach", "paragraphs": ["Routine questions consume staff capacity, while inconsistent routing delays requests that require specialist attention."]},
+        {"label": "Solution", "paragraphs": ["An intelligent communication workflow answers common questions, gathers customer information, qualifies requests and escalates complex inquiries to the appropriate team."]},
+        {"label": "Illustrative Business Value", "bullets": ["72% of routine inquiries handled automatically.", "10 hours of staff capacity recovered each week.", "Improved consistency in customer responses."]},
+        {"label": "Technologies", "chips": ["n8n", "AI agents", "API integrations"]}
+      ]
+    },
+    {
+      "id": "automated-reporting",
+      "kind": "illustrative",
+      "filter": "ai",
+      "title": "Reports that build themselves",
+      "tags": ["Reporting", "ChatGPT", "Zapier"],
+      "description": "Connects data from multiple business systems, analyzes information and automatically prepares recurring management reports for review.",
+      "result": "8 hours of weekly reporting reduced to 1 hour of review",
+      "visual": "sources-report",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["An operations team spends hours each week collecting information from different systems and manually preparing management reports."]},
+        {"label": "Assessment and Approach", "paragraphs": ["Disconnected data sources and repetitive reporting activities create delays and increase the possibility of inconsistent information."]},
+        {"label": "Solution", "paragraphs": ["An automated reporting workflow consolidates business information, prepares summaries and delivers recurring reports for management review."]},
+        {"label": "Illustrative Business Value", "bullets": ["Eight hours of weekly reporting reduced to one hour of review.", "Consistent reporting across departments.", "Improved access to operational information."]},
+        {"label": "Technologies", "chips": ["ChatGPT", "Zapier", "Power BI", "Snowflake"]}
+      ]
+    },
+    {
+      "id": "customer-touchpoints",
+      "kind": "illustrative",
+      "filter": "crm",
+      "title": "Every customer touchpoint in one place",
+      "tags": ["CRM", "Salesforce"],
+      "description": "A centralized CRM tracks customer interactions, triggers relevant actions and maintains a shared customer record throughout the customer lifecycle.",
+      "result": "60% less manual record updating · 90% team adoption",
+      "visual": "hub",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["Customer information is distributed across spreadsheets, email conversations and different departmental systems."]},
+        {"label": "Assessment and Approach", "paragraphs": ["Fragmented customer records create duplicate activities, inconsistent follow up and limited visibility across the customer journey."]},
+        {"label": "Solution", "paragraphs": ["A centralized Salesforce environment connects customer interactions, opportunities, service activities and renewal processes through shared records and automated workflows."]},
+        {"label": "Illustrative Business Value", "bullets": ["60% reduction in manual record updates.", "90% CRM adoption across participating teams.", "Improved visibility throughout the customer lifecycle."]},
+        {"label": "Technologies", "chips": ["Salesforce", "workflow automation", "API integrations"]}
+      ]
+    },
+    {
+      "id": "connected-portal",
+      "kind": "illustrative",
+      "filter": "digital",
+      "title": "One portal connecting customers, teams and systems",
+      "tags": ["Digital Solutions", "Custom Platform", "Integration"],
+      "description": "A custom digital platform allows customers to submit requests and track progress while connecting internal teams and existing business systems.",
+      "result": "40% fewer manual handoffs · Improved operational visibility",
+      "visual": "portal",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["A growing organization relies on email, spreadsheets and disconnected applications to manage customer requests and internal activities."]},
+        {"label": "Assessment and Approach", "paragraphs": ["Manual handoffs and limited visibility make it difficult for customers and employees to track progress."]},
+        {"label": "Solution", "paragraphs": ["A custom digital platform provides customers with a central location to submit requests and track their status while connecting internal workflows and existing business systems."]},
+        {"label": "Illustrative Business Value", "bullets": ["40% fewer manual handoffs.", "Improved visibility from request submission through completion.", "Centralized access to customer and operational information."]},
+        {"label": "Technologies", "chips": ["Custom web application", "REST APIs", "cloud infrastructure", "enterprise integrations"]}
+      ]
+    },
+    {
+      "id": "customer-operational-workflows",
+      "kind": "illustrative",
+      "filter": "crm",
+      "title": "Connecting customer and operational workflows",
+      "tags": ["Construction", "CRM", "Integration"],
+      "description": "A connected CRM and integration solution brings customer information, project updates and operational workflows together for a construction business.",
+      "result": "50% fewer duplicate updates · Greater visibility across teams",
+      "visual": "nodes",
+      "sections": [
+        {"label": "Business Challenge", "paragraphs": ["A construction organization manages customer records, project information and operational updates across disconnected systems."]},
+        {"label": "Assessment and Approach", "paragraphs": ["Duplicate data entry, inconsistent information and manual coordination create unnecessary operational delays."]},
+        {"label": "Solution", "paragraphs": ["A connected CRM and enterprise systems environment brings customer information, project activities, operational workflows and business reporting together."]},
+        {"label": "Illustrative Business Value", "bullets": ["50% fewer duplicate record updates.", "Improved visibility across project and operational teams.", "Reduced manual reporting and coordination."]},
+        {"label": "Technologies", "chips": ["Salesforce", "enterprise systems integration", "Power BI", "APIs"]}
+      ]
+    },
+    {
+      "id": "han-insight",
+      "kind": "internal",
+      "filter": "internal",
+      "title": "HAN Insight",
+      "tags": ["Internal Product", "AI", "Business Diagnostics", "Digital Solutions"],
+      "description": "A proprietary Han Global business diagnostic platform designed to transform discovery conversations into structured insights, identify operational challenges and uncover opportunities for business improvement.",
+      "result": null,
+      "status": "In development · Internal Han Global product",
+      "headline": "Turning business conversations into actionable insight",
+      "visual": "product",
+      "sections": [
+        {"label": "The Opportunity", "paragraphs": ["Business discovery requires consultants to review conversations, identify operational challenges, investigate potential root causes and translate findings into meaningful recommendations."]},
+        {"label": "The Product", "paragraphs": ["HAN Insight is a proprietary business diagnostic platform being developed by Han Global to transform business conversations into structured insight.", "The platform identifies operational pain points, potential root causes, business impact and opportunities for improvement, helping consultants develop more informed recommendations."]},
+        {"label": "Product Objective", "paragraphs": ["Reduce the time between business discovery and validated recommendations."]},
+        {"label": "Long-Term Direction", "paragraphs": ["Expand the platform to analyze business documents, operational data, process diagrams and technology architecture alongside client conversations."]},
+        {"label": "Current Status", "paragraphs": ["In development and internal validation."]}
+      ]
+    }
+  ]
+}
