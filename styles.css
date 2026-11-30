@@ -653,3 +653,6 @@ a.more:hover{gap:14px;border-color:currentColor}
 
 /* ---------- Legal pages: keep the draft banner clear of the fixed header (round 3 remaining) ---------- */
 .legal-top{padding-top:120px}
+
+/* ---------- Small note on cream sections: dark muted text for contrast (round 3 fixes) ---------- */
+.cream .fine-d{color:var(--muted)}
