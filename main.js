@@ -80,6 +80,7 @@
     if (!f) return;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (window.hgTrack) window.hgTrack('form_submit_attempt', { form: 'inquiry' });
       var bad = 0;
       $$('[required]', f).forEach(function (i) {
         var ok = i.value.trim() && (i.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));
@@ -87,6 +88,7 @@
         if (!ok) bad++;
       });
       note.textContent = bad ? 'Please fill in your name and a valid work email.' : '';
+      if (!bad && window.hgTrack) window.hgTrack('form_submission', { form: 'inquiry' });
     });
   })();
 
@@ -233,6 +235,121 @@
     [leads, mins, share].forEach(function (el) { el.addEventListener('input', calc); });
     calc();
   })();
+
+  /* ---------- Cookie notice, analytics and tracking points ----------
+     ANALYTICS_ID is the only analytics setting on the site. Leave it empty:
+     then no analytics script loads and tracking only logs to the console.
+     Nothing loads and no cookies are set until the visitor clicks Accept.
+     Decline keeps analytics off. */
+  var ANALYTICS_ID = '';
+  (function analytics() {
+    var KEY = 'hg-consent';
+    var choice = null;
+    try { choice = window.localStorage.getItem(KEY); } catch (err) { choice = null; }
+    var banner = null;
+
+    function loadAnalytics() {
+      if (!ANALYTICS_ID || window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ANALYTICS_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_ID);
+      document.head.appendChild(s);
+    }
+
+    // One function for every tracking point. Does nothing unless the visitor accepted.
+    function track(name, params) {
+      if (choice !== 'accepted') return;
+      if (!ANALYTICS_ID) {
+        if (window.console) console.info('[track]', name, params || {});
+        return;
+      }
+      if (window.gtag) window.gtag('event', name, params || {});
+    }
+    window.hgTrack = track;
+
+    // Removes any analytics cookies left by an earlier Accept (names starting with _ga)
+    function clearAnalyticsCookies() {
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') === 0) document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+      });
+    }
+
+    function setChoice(value) {
+      choice = value;
+      try { window.localStorage.setItem(KEY, value); } catch (err) { /* storage blocked: choice applies to this page only */ }
+      if (banner) banner.hidden = true;
+      if (value === 'accepted') loadAnalytics();
+      if (value === 'declined') clearAnalyticsCookies();
+    }
+
+    function buildBanner() {
+      banner = document.createElement('section');
+      banner.className = 'consent';
+      banner.setAttribute('aria-label', 'Cookie choices');
+      banner.innerHTML =
+        '<p>We would like to use analytics cookies to understand how this site is used. ' +
+        'Choose Accept or Decline. Your choice is stored in this browser.</p>' +
+        '<div class="consent-btns">' +
+        '<button type="button" data-consent="accepted">Accept</button>' +
+        '<button type="button" data-consent="declined">Decline</button>' +
+        '</div>';
+      banner.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('[data-consent]') : null;
+        if (b) setChoice(b.getAttribute('data-consent'));
+      });
+      document.body.appendChild(banner);
+    }
+
+    if (choice === 'accepted') loadAnalytics();
+    if (choice === 'declined') clearAnalyticsCookies();
+    if (choice !== 'accepted' && choice !== 'declined') buildBanner();
+
+    // Page visits: <body data-view="services"> or <body data-view="work">
+    var view = document.body && document.body.getAttribute('data-view');
+    if (view) track('page_view', { page: view });
+
+    // Homepage scroll progress: <body data-scroll-track>
+    if (document.body && document.body.hasAttribute('data-scroll-track')) {
+      var marks = [25, 50, 75, 100], done = {};
+      var onScroll = function () {
+        if (choice !== 'accepted') return;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var p = max > 0 ? Math.round(window.scrollY / max * 100) : 100;
+        marks.forEach(function (m) {
+          if (p >= m && !done[m]) { done[m] = true; track('scroll_progress', { percent: m }); }
+        });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Clicks: any element with data-track="event_name" and optional data-* values
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-track]') : null;
+      if (!el) return;
+      var params = {};
+      Array.prototype.forEach.call(el.attributes, function (a) {
+        if (a.name.indexOf('data-') === 0 && a.name !== 'data-track' && a.name.indexOf('data-track') !== 0) {
+          params[a.name.slice(5)] = a.value;
+        }
+      });
+      track(el.getAttribute('data-track'), params);
+    });
+
+    // First input on a tool, e.g. <form data-track-input="calculator_use">; once per page view
+    document.addEventListener('input', function (e) {
+      var el = e.target.closest ? e.target.closest('[data-track-input]') : null;
+      if (!el || choice !== 'accepted' || el.hasAttribute('data-tracked')) return;
+      el.setAttribute('data-tracked', '1');
+      track(el.getAttribute('data-track-input'), {});
+    });
+  })();
+
 
   /* ---------- Pointer effects (mouse only) ---------- */
   if (finePointer) {
