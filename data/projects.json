@@ -106,6 +106,7 @@
     },
     {
       "id": "han-insight",
+      "metaDescription": "HAN Insight is a Han Global internal product in development: a business diagnostic platform that turns discovery conversations into structured insights.",
       "kind": "internal",
       "filter": "internal",
       "title": "HAN Insight",
