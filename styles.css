@@ -638,7 +638,6 @@ a.more:hover{gap:14px;border-color:currentColor}
 
 /* ---------- About: Why We Exist full width while founder image slot is held ---------- */
 .split.split-solo{grid-template-columns:minmax(0,1fr)}
-.split-solo .prose{max-width:760px}
 
 /* ---------- Icon contrast on dark and green cards (round 3 fixes) ---------- */
 .dark .ico,.c-dark .ico,.p-dark .ico{color:#0DE59E;background:rgba(13,229,158,.16)}
