@@ -642,3 +642,10 @@ a.more:hover{gap:14px;border-color:currentColor}
 /* ---------- Icon contrast on dark and green cards (round 3 fixes) ---------- */
 .dark .ico,.c-dark .ico,.p-dark .ico{color:#0DE59E;background:rgba(13,229,158,.16)}
 .c-green .ico,.p-green .ico{color:#fff;background:rgba(0,0,0,.22)}
+
+/* ---------- Legal page draft banner and text (round 3 remaining) ---------- */
+.draft-banner{background:#FFF4CC;color:#0A0D0C;border:1px solid #D9B54A;border-radius:16px;padding:16px 20px;font-weight:600;font-size:16px;line-height:1.5;margin:0 0 32px}
+.legal-body{max-width:820px}
+.legal-body h2{font-size:24px;font-weight:700;color:var(--teal);margin:40px 0 12px}
+.legal-body ul{margin:12px 0 0 20px;list-style:disc;color:var(--muted);font-size:17px;line-height:1.6}
+.legal-body li{margin:6px 0}
