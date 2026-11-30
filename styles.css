@@ -632,3 +632,6 @@ a.more:hover{gap:14px;border-color:currentColor}
 
 /* ---------- About image slots held until photos arrive (round 3 fixes) ---------- */
 .ph.hold{visibility:hidden}
+
+/* ---------- Homepage hero headline on phones: keep 'Bring us the problem.' on one line (round 3 fixes) ---------- */
+@media (max-width:480px){.hero-h1{font-size:calc(8.6vw - 3px)}}
