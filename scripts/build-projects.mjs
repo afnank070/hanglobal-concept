@@ -64,7 +64,7 @@ function workMain() {
       <div class="ctas in" style="--d:.85s"><a class="btn btn-neon mag" href="contact.html">Book a Discovery Call ${ARROW}</a><a class="btn btn-ghost mag" href="services.html">Our Services</a></div>
     </div>
   </div>
-</section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Illustrative scenarios and internal innovation.</h2><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
+</section><section class="sec cream" aria-labelledby="wk"><div class="wrap"><p class="kicker rv">Portfolio</p><h2 class="h2 rv" id="wk" style="max-width:720px">Real business challenges. Practical technology solutions.</h2><div class="filters rv" role="group" aria-label="Filter projects">${btns}</div><div class="work-grid" id="wgrid">
 ${P.map(workCard).join('\n')}
 </div></div></section><section class="cta" id="contact-cta">
   <div class="aurora" aria-hidden="true"><i></i><i></i></div>
@@ -142,12 +142,12 @@ function syncPage(file) {
   const src = read(file);
   let count = 0;
   const out = src.replace(/<article class="work rv">[\s\S]*?<\/article>/g, (block) => {
-    const m = block.match(/href="work\.html#([a-z0-9-]+)"/);
+    const m = block.match(/href="(?:work\.html#|projects\/)([a-z0-9-]+)(?:\.html)?"/);
     if (!m || !byId[m[1]]) return block;
     const p = byId[m[1]];
     count++;
     let b = block.replace(/<svg class="work-art"[\s\S]*?<\/svg>/, () => svgFor(p.visual, 'work-art'));
-    b = b.replace(/<h3><a href="work\.html#[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="work.html#${p.id}">${esc(p.title)}</a></h3>`);
+    b = b.replace(/<h3><a href="[^"]*">[\s\S]*?<\/a><\/h3>/, () => `<h3><a href="projects/${p.id}.html">${esc(p.title)}</a></h3>`);
     b = b.replace(/(<\/h3>\s*<p>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.description) + c);
     if (p.result && b.includes('res-k')) b = b.replace(/(<span class="res-k">[^<]*<\/span>)[\s\S]*?(<\/p>)/, (x, a, c) => a + esc(p.result) + c);
     return b;
