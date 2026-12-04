@@ -608,6 +608,7 @@ a.more:hover{gap:14px;border-color:currentColor}
 /* ---------- About: team photo slot and testimonial switch (round 3) ---------- */
 .person-photo{aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#E9F2EE,#D3E4DD);display:flex;align-items:center;justify-content:center;color:rgba(17,63,61,.45)}
 .person-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.person-monogram{background:#113F3D;border:1px solid rgba(3,255,163,.28);color:#03FFA3;font-family:var(--head);font-weight:900;font-size:clamp(32px,4vw,44px);letter-spacing:.06em}
 #clients[hidden]{display:none}
 /* ---------- Service pages: icon lists, pillar icons, two-card grid (round 3) ---------- */
 .caps-i li::before{display:none}
