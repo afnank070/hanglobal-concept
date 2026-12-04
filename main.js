@@ -197,7 +197,7 @@
           dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
           if (d < maxD) {
             al = (1 - d / maxD) * 0.22;
-            ctx.strokeStyle = 'rgba(13,229,158,' + al.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(3,255,163,' + al.toFixed(3) + ')';
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
@@ -205,7 +205,7 @@
           dx = mouse.x - a.x; dy = mouse.y - a.y; d = Math.sqrt(dx * dx + dy * dy);
           if (d < 190) {
             al = (1 - d / 190) * 0.55;
-            ctx.strokeStyle = 'rgba(13,229,158,' + al.toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(3,255,163,' + al.toFixed(3) + ')';
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }

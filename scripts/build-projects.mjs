@@ -21,7 +21,7 @@ const write = (f, s) => { fs.mkdirSync(path.dirname(path.join(root, f)), { recur
 
 const LINE = 'fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
 const NODE = 'fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"';
-const HUB = 'fill="rgba(13,229,158,.25)" stroke="#0DE59E" stroke-width="1.5"';
+const HUB = 'fill="rgba(3,255,163,.25)" stroke="#03FFA3" stroke-width="1.5"';
 const VIS = {
   'inbox-agent': `<g ${LINE}><path d="M200 46V70M200 110V128M200 128H120V142M200 128H280V142"/></g><rect x="150" y="14" width="100" height="32" rx="10" ${NODE}/><rect x="150" y="70" width="100" height="40" rx="12" ${HUB}/><rect x="60" y="142" width="120" height="22" rx="8" ${NODE}/><rect x="220" y="142" width="120" height="22" rx="8" ${NODE}/>`,
   'loop': `<g ${LINE}><path d="M74 85H140M240 85H250L300 48M250 85L300 122"/></g><circle cx="60" cy="85" r="16" ${NODE}/><rect x="140" y="58" width="100" height="54" rx="14" ${HUB}/><circle cx="320" cy="44" r="16" ${NODE}/><circle cx="320" cy="126" r="16" ${NODE}/>`,
